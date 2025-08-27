@@ -1,0 +1,99 @@
+@import './base.css';
+
+#app {
+  display: flex;
+  flex-direction: column;
+
+  height: 100vh;
+  margin: 0;
+}
+
+main {
+  display: flex;
+  height: 100%;
+}
+
+.red {
+  background-color: var(--color-red-1);
+  color: var(--color-text-1);
+}
+.green {
+  background-color: var(--color-green-1);
+  color: var(--color-text-1);
+}
+.yellow {
+  background-color: var(--color-yellow-1);
+  color: var(--color-text-1);
+}
+
+/* Botão */
+button {
+  /* Remove estilos padrão e define o visual limpo */
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+/* button:hover {
+  color: var(--color-text-3);
+  background-color: #e0e0e0;
+  border-color: #aaa;
+} */
+
+button.green:hover {
+  color: var(--color-text-3);
+  background-color: var(--color-green-2);
+  border-color: #aaa;
+}
+button.red:hover {
+  color: var(--color-text-3);
+  background-color: var(--color-red-2);
+  border-color: #aaa;
+}
+
+button:active {
+  background-color: #d0d0d0;
+}
+
+/* Campo de entrada (input) */
+input {
+  /* Remove estilos padrão e define o visual limpo */
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-family: sans-serif;
+  font-size: 16px;
+  border-radius: 5px;
+  outline: none; /* Remove a borda azul ao focar */
+  transition: border-color 0.3s;
+}
+
+/* Efeito de foco (quando o campo está selecionado) */
+input:focus {
+  border-color: #007bff;
+}
+
+/* Área de texto (textarea) */
+textarea {
+  /* Remove estilos padrão e define o visual limpo */
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-family: sans-serif;
+  font-size: 16px;
+  border-radius: 5px;
+  outline: none; /* Remove a borda azul ao focar */
+  resize: vertical; /* Permite redimensionar apenas na vertical */
+  transition: border-color 0.3s;
+}
+
+/* Efeito de foco */
+textarea:focus {
+  border-color: #007bff;
+}
