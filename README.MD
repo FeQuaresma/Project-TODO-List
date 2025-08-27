@@ -33,18 +33,29 @@ Primeiro, verifique se está instalado os items:
 - [Node.js 22](https://nodejs.org/pt/download)
 - [Docker 28](https://www.docker.com/products/docker-desktop/)
 
+## Clonando o repositório
+
+1. Abra o cmd no windowns ou terminal no linux/MacOs.
+
+2. Faça um clone do respositório.
+
+```bash
+git clone https://github.com/FeQuaresma/Project-TODO-List.git
+cd Project-TODO-List
+```
+
 ## Configuração do Banco de Dados
 
 Para facilitar a intalação do projeto, não foi utilizado `.env`.
 
-Entre na pasta BA-Backend e execute o docker compose para iniciar o database.
+1. Entre na pasta BA-Backend e execute o docker compose para iniciar o database.
 
 ```bash
 cd BA-Backend
 docker-compose up -d
 ```
 
-Verifique no seu docker se foi criado corretamente na porta `5432`.
+2. Verifique no seu docker se foi criado corretamente na porta `5432`.
 
 ## Rodando o BackEnd
 
@@ -91,3 +102,7 @@ npm i
 ```bash
 npm run dev
 ```
+
+4. Abra o localhost:
+
+- [http://localhost:5173/](http://localhost:5173/)
