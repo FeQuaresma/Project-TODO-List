@@ -1,36 +1,38 @@
 <template>
-  <div class="list">
-    <div class="row">
-      <span class="title">Título</span>
-      <span class="desc">Descrição</span>
-      <span class="date">
-        <img class="icon" src="../assets/calendar.svg" alt="calendar" />
-        Data
-      </span>
-      <span class="action"> Ações </span>
-    </div>
+  <div class="listWrapper">
+    <div class="list">
+      <div class="row">
+        <span class="title">Título</span>
+        <span class="desc">Descrição</span>
+        <span class="date">
+          <img class="icon" src="../assets/calendar.svg" alt="calendar" />
+          Data
+        </span>
+        <span class="action"> Ações </span>
+      </div>
 
-    <div class="col red">
-      <div class="colTitle">
-        <h2>Atrasados</h2>
-        <plus-icon />
+      <div class="col red">
+        <div class="colTitle">
+          <h2>Atrasados</h2>
+          <plus-icon />
+        </div>
+        <ListCard v-for="task in todoStore.lateTasks" :key="task.id" :task="task" />
       </div>
-      <ListCard v-for="task in todoStore.lateTasks" :key="task.id" :task="task" />
-    </div>
 
-    <div class="col yellow">
-      <div class="colTitle">
-        <h2>Em Aberto</h2>
-        <plus-icon />
+      <div class="col yellow">
+        <div class="colTitle">
+          <h2>Em Aberto</h2>
+          <plus-icon />
+        </div>
+        <ListCard v-for="task in todoStore.openTasks" :key="task.id" :task="task" />
       </div>
-      <ListCard v-for="task in todoStore.openTasks" :key="task.id" :task="task" />
-    </div>
-    <div class="col green">
-      <div class="colTitle">
-        <h2>Finalizados</h2>
-        <plus-icon />
+      <div class="col green">
+        <div class="colTitle">
+          <h2>Finalizados</h2>
+          <plus-icon />
+        </div>
+        <ListCard v-for="task in todoStore.completedTasks" :key="task.id" :task="task" />
       </div>
-      <ListCard v-for="task in todoStore.completedTasks" :key="task.id" :task="task" />
     </div>
   </div>
 </template>
@@ -44,13 +46,17 @@ const todoStore = useTodoStore()
 </script>
 
 <style scoped>
+.listWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
 .colTitle {
   display: flex;
   align-items: center;
   gap: 1em;
 }
 .list {
-  width: 100%;
+  min-width: 900px;
   padding: 1em;
 }
 
@@ -69,17 +75,11 @@ const todoStore = useTodoStore()
   .desc {
     padding-left: 1em;
     flex: 7;
-    border-style: solid;
-    border-width: 0 3px;
-    border-color: var(--color-background);
   }
 
   .date {
     margin-left: 1em;
     flex: 1;
-    border-style: solid;
-    border-width: 0 3px 0 0;
-    border-color: var(--color-background);
   }
   .action {
     margin-left: 1em;

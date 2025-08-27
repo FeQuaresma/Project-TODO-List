@@ -2,7 +2,7 @@
   <header><TopMenu /></header>
   <main>
     <div class="content">
-      <LeftMenu />
+      <LeftMenu class="left-menu" />
       <NoTable v-if="tableStore.selectedTable === ''" />
       <KanbanView v-else-if="todoStore.viewType === 'kanban'" />
       <ListView v-else />
@@ -44,4 +44,9 @@ onMounted(() => {
   width: 100%;
   height: 100%;
 }
+
+.left-menu {
+  display: block;
+}
+
 </style>

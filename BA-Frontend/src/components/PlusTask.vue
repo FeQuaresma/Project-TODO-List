@@ -1,6 +1,6 @@
 <template>
   <div class="newTask" @click="todoStore.toggleModal">
-    <img src="../assets/plus.svg" alt="" />
+    <img class="icon" src="../assets/plus.svg" alt="" />
     <h1>Criar nova tarefa</h1>
   </div>
 </template>
@@ -18,7 +18,7 @@ h1 {
 .newTask {
   display: flex;
   position: fixed;
-  background-color: var(--color-green-2);
+  background-color: var(--color-green-1);
   border-radius: 1em;
   margin: 2em;
   padding: 0.3em;
@@ -33,6 +33,7 @@ h1 {
   width: auto;
 
   h1 {
+    color: var(--color-text-3);
     filter: invert(100%);
     margin-left: 0.6em;
     margin-right: 0.6em;

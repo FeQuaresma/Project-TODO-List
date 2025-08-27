@@ -53,7 +53,7 @@ export const deleteTable = async (req: Request, res: Response) => {
     const { id } = req.params;
     console.log(id);
     await prisma.table.delete({
-      where: { table: id },
+      where: { table_name: id },
     });
     res.status(204).send();
   } catch (error) {

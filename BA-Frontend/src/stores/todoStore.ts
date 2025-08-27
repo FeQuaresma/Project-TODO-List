@@ -149,6 +149,27 @@ export const useTodoStore = defineStore('todoStore', {
         console.error('Falha ao atualizar a tarefa:', error)
       }
     },
+    async redoTask(taskId: string) {
+      try {
+        const response = await fetch(`${API_URL}/${taskId}`, {
+          method: 'PUT', // Define o método como PUT
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ concluded: false }),
+        })
+
+        if (!response.ok) {
+          throw new Error(`Erro na requisição: ${response.statusText}`)
+        }
+
+        const updatedTask = await response.json()
+        console.log('Tarefa atualizada:', updatedTask)
+        await this.getTasks()
+      } catch (error) {
+        console.error('Falha ao atualizar a tarefa:', error)
+      }
+    },
 
     async updateTask(data: ITask) {
       try {

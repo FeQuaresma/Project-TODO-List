@@ -11,12 +11,12 @@
   --wm-green-1: #baffb0;
   --wm-green-2: #59be00;
   --wm-text-1: black;
-  --wm-text-2: #707070;
+  --wm-text-2: #000000;
   --wm-text-3: white;
 
-  --bm-menu: #3b3b3b;
-  --bm-submenu: #636363;
-  --bm-background: #7e7e7e;
+  --bm-menu: #181818;
+  --bm-submenu: #1f1f1f;
+  --bm-background: #282828;
   --bm-red-1: #820002;
   --bm-red-2: #ffcecf;
   --bm-yellow-1: #d7ac00;

@@ -30,13 +30,12 @@ WebApp simples feito para criação de tarefas.
 
 Primeiro, verifique se está instalado os items:
 
-- Node.js
-- npm
-- docker
+- [Node.js 22](https://nodejs.org/pt/download)
+- [Docker 28](https://www.docker.com/products/docker-desktop/)
 
 ## Configuração do Banco de Dados
 
-Para facilitar a intalação do projeto, não foi utilizado `.env`
+Para facilitar a intalação do projeto, não foi utilizado `.env`.
 
 Entre na pasta BA-Backend e execute o docker compose para iniciar o database.
 
@@ -63,7 +62,7 @@ npm i
 
 3. Crie as tabelas no postgresql:
 
-```
+```bash
 npx prisma migrate dev --name create_tables
 ```
 

@@ -6,6 +6,9 @@
         <div v-if="!task.concluded" @click="todoStore.completeTask(task.id)" class="iconDiv green">
           <img class="icon" src="../assets/check.svg" alt="" />
         </div>
+        <div v-else @click="todoStore.redoTask(task.id)" class="iconDiv green">
+          <img class="icon" src="../assets/replay.svg" alt="" />
+        </div>
         <div @click="todoStore.toggleEditTask(task)" class="iconDiv yellow">
           <img class="icon" src="../assets/pencil.svg" alt="" />
         </div>
@@ -24,7 +27,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useTableStore } from '@/stores/tablesStore';
+import { useTableStore } from '@/stores/tablesStore'
 import { useTodoStore, type ITask } from '@/stores/todoStore'
 
 const { task } = defineProps<{
@@ -41,7 +44,7 @@ const todoStore = useTodoStore()
   border-radius: 1em;
   padding: 1em;
   margin-bottom: 1em;
-  background-color: var(--color-background);
+  border: solid 1px;
 
   .title {
     border: solid;

@@ -8,6 +8,7 @@ export const useTableStore = defineStore('tableStore', {
     tableArray: [] as string[],
     newTableInput: '',
     toast: { isOpen: false, message: '', type: 'error' as 'error' | 'success' },
+    openSubMenu: true,
   }),
   actions: {
     showToast(message: string, type: 'error' | 'success') {
@@ -44,6 +45,7 @@ export const useTableStore = defineStore('tableStore', {
       }
     },
     async createTable() {
+      console.log(this.newTableInput)
       if(this.newTableInput === ''){
         this.showToast('Escolha um nome antes de criar a tabela', 'error')
         return

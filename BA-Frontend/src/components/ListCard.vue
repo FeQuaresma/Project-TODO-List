@@ -8,6 +8,9 @@
         <div v-if="!task.concluded" @click="todoStore.completeTask(task.id)" class="iconDiv green">
           <img class="icon" src="../assets/check.svg" alt="" />
         </div>
+        <div v-else @click="todoStore.redoTask(task.id)" class="iconDiv green">
+          <img class="icon" src="../assets/replay.svg" alt="" />
+        </div>
         <div @click="todoStore.toggleEditTask(task)" class="iconDiv yellow">
           <img class="icon" src="../assets/pencil.svg" alt="" />
         </div>
@@ -48,17 +51,11 @@ const todoStore = useTodoStore()
   .desc {
     padding-left: 1em;
     flex: 7;
-    border-style: solid;
-    border-width: 0 3px;
-    border-color: var(--color-background);
   }
 
   .date {
     margin-left: 1em;
     flex: 1;
-    border-style: solid;
-    border-width: 0 3px 0 0;
-    border-color: var(--color-background);
   }
   .action {
     margin-left: 1em;

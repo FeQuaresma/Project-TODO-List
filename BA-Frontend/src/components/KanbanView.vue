@@ -1,27 +1,29 @@
 <template>
-  <div class="kanban">
-    <div class="col red">
-      <div class="title">
-        <h2>Atrasados</h2>
-        <PlusIcon />
+  <div class="kanban-wrapper">
+    <div class="kanban">
+      <div class="col red">
+        <div class="title">
+          <h2>Atrasados</h2>
+          <PlusIcon />
+        </div>
+        <KanbanCard v-for="task in todoStore.lateTasks" :key="task.id" :task="task" />
       </div>
-      <KanbanCard v-for="task in todoStore.lateTasks" :key="task.id" :task="task" />
-    </div>
 
-    <div class="col yellow">
-      <div class="title">
-        <h2>Em Aberto</h2>
-        <PlusIcon />
+      <div class="col yellow">
+        <div class="title">
+          <h2>Em Aberto</h2>
+          <PlusIcon />
+        </div>
+        <KanbanCard v-for="task in todoStore.openTasks" :key="task.id" :task="task" />
       </div>
-      <KanbanCard v-for="task in todoStore.openTasks" :key="task.id" :task="task" />
-    </div>
 
-    <div class="col green">
-      <div class="title">
-        <h2>Finalizado</h2>
-        <PlusIcon />
+      <div class="col green">
+        <div class="title">
+          <h2>Finalizado</h2>
+          <PlusIcon />
+        </div>
+        <KanbanCard v-for="task in todoStore.completedTasks" :key="task.id" :task="task" />
       </div>
-      <KanbanCard v-for="task in todoStore.completedTasks" :key="task.id" :task="task" />
     </div>
   </div>
 </template>
@@ -35,10 +37,15 @@ const todoStore = useTodoStore()
 </script>
 
 <style scoped>
-.kanban {
-  margin: 1em;
-  display: flex;
+.kanban-wrapper {
   width: 100%;
+  overflow-x: auto;
+}
+
+.kanban {
+  display: flex;
+  min-width: 1000px;
+  /* ou width: 1000px; se quiser sempre fixo */
 }
 
 .col {
@@ -76,33 +83,4 @@ const todoStore = useTodoStore()
   display: flex;
 }
 
-.card {
-  width: 100%;
-  border-radius: 1em;
-  padding: 1em;
-  margin-bottom: 1em;
-  background-color: var(--color-background);
-
-  .title {
-    border: solid;
-    border-width: 0 0 3px 0;
-  }
-
-  p {
-    font-size: 1.2em;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    word-break: break-all; /* quebra em qualquer caractere */
-    word-break: break-word; /* quebra apenas quando necessário */
-    text-align: justify;
-  }
-
-  .day {
-    display: flex;
-    justify-content: end;
-    .icon {
-      margin-right: 0.5em;
-    }
-  }
-}
 </style>
